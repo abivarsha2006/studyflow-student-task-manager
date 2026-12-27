@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple, responsive student task manager.">
+  <title>StudyFlow — Student Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">S</span><span>StudyFlow</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active" data-filter="all"><span>▦</span> All tasks</button>
+      <button class="nav-item" data-filter="pending"><span>◷</span> Pending</button>
+      <button class="nav-item" data-filter="completed"><span>✓</span> Completed</button>
+      <div class="sidebar-note">
+        <div class="note-icon">✦</div>
+        <strong>Small steps add up.</strong>
+        <p>Stay organised, focus on what matters, and make progress every day.</p>
+      </div>
+      <div class="sidebar-footer">Made for students · 2026</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1>My tasks</h1></div>
+        <div class="date-chip" id="todayDate"></div>
+      </header>
+
+      <section class="welcome-card">
+        <div>
+          <p class="eyebrow light">LET'S GET THINGS DONE</p>
+          <h2>Make today count.</h2>
+          <p>Plan your work, track your progress, and keep moving forward.</p>
+        </div>
+        <div class="welcome-symbol" aria-hidden="true">✦</div>
+      </section>
+
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card"><span class="stat-label">Total tasks</span><strong id="totalCount">0</strong><span class="stat-icon blue">▦</span></article>
+        <article class="stat-card"><span class="stat-label">Pending</span><strong id="pendingCount">0</strong><span class="stat-icon amber">◷</span></article>
+        <article class="stat-card"><span class="stat-label">Completed</span><strong id="completedCount">0</strong><span class="stat-icon green">✓</span></article>
+      </section>
+
+      <section class="tasks-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">KEEP YOURSELF ON TRACK</p><h2>Task list</h2></div>
+          <button class="primary-button" id="openFormButton">＋ Add task</button>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your tasks..." aria-label="Search tasks"></label>
+          <select id="filterSelect" aria-label="Filter tasks">
+            <option value="all">All tasks</option>
+            <option value="pending">Pending</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+
+        <form id="taskForm" class="task-form hidden">
+          <div class="form-title"><h3 id="formHeading">Add a new task</h3><button type="button" class="icon-button" id="closeFormButton" aria-label="Close form">×</button></div>
+          <label for="taskTitle">Task title</label>
+          <input id="taskTitle" maxlength="90" required placeholder="e.g. Complete Java assignment">
+          <div class="form-row">
+            <div><label for="taskCategory">Category</label><select id="taskCategory"><option>Study</option><option>Project</option><option>Personal</option><option>Other</option></select></div>
+            <div><label for="taskDueDate">Due date</label><input id="taskDueDate" type="date"></div>
+          </div>
+          <p class="form-error" id="formError" role="alert"></p>
+          <div class="form-actions"><button type="button" class="secondary-button" id="cancelButton">Cancel</button><button class="primary-button" type="submit" id="saveButton">Save task</button></div>
+        </form>
+
+        <div id="taskList" class="task-list"></div>
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">✦</div><h3>No tasks here yet</h3><p>Add your first task and start making progress.</p>
+          <button class="secondary-button" id="emptyAddButton">＋ Create a task</button>
+        </div>
+        <p class="storage-note">Your tasks are saved in this browser on this device.</p>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
